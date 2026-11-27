@@ -27,7 +27,13 @@ miRTarDS and raw-name Jaccard use complete profiles; MISIM and mapped Jaccard us
 
 [Full results](results/README.md) include per-split variability, F1, precision, recall, accuracy and an experiment that restricts all methods to the same mapped diseases. These are retrospective database-observed versus unlabelled comparisons on overlapping resplits of one source cohort.
 
-Earlier evaluations were affected by repeated disease-profile fingerprints across partitions. The revised benchmark groups identical profiles and miRNA precursor components and matches annotation coverage during sampling; remaining limitations are documented with the results.
+## Interpreting the original F1 score
+
+The original study held out a random 10% of miRNA–gene pairs, a practical way to evaluate new pairings in the available data. The preprint reported **F1 = 0.88** and described this holdout as external validation. Because the held-out pairs came from the same pooled dataset and also informed model comparison, we now interpret the score as a within-cohort estimate. [Original preprint](https://elifesciences.org/reviewed-preprints/109602v1)
+
+We underestimated how informative a recurring disease profile could be as a fingerprint for a familiar miRNA or gene. All 1,784 held-out pairs included at least one miRNA or gene seen in training. In 1,299 pairs (72.8%), both had appeared in training with other partners. Averaging the two partners’ training-set positive rates alone yielded a high positive-class F1 score, using 0.5 for unseen partners and a decision threshold of 0.5. [Archived split](https://github.com/cbaiming/mirtards/blob/01fb2b9f347751e2ca3e56efe049b1474fc835c4/MTI/miRTarDS_train_valid.csv)
+
+The revised benchmark holds out miRNA precursor groups and genes, keeps identical disease profiles from appearing in both training and test sets, and matches unlabelled pairs to positives on disease annotation counts. [Split design](benchmark_data/README.md) · [Revised F1 results](results/primary/README.md)
 
 ## Reproduce
 
@@ -47,5 +53,3 @@ This runs the two primary encoders over all nine data-seed × training-seed comb
 - [Fine-tuned BioLORD](models/biolord-mondo-dora/README.md): complete local weights, inference and [fine-tuning code](scripts/model_tools/README.md).
 
 Code is [MIT-licensed](LICENSE). Model weights, ontology material and database annotations retain their [source-specific terms](THIRD_PARTY_NOTICES.md). Regenerating sampling requires the [original source inputs](benchmark_data/source/README.md).
-
-[Original reviewed preprint](https://elifesciences.org/reviewed-preprints/109602v1).
